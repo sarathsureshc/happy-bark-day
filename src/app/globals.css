@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-fredoka), cursive;
+  
+  --color-brand-pink-light: #FFF0F2;
+  --color-brand-pink: #F7CAD0;
+  --color-brand-pink-medium: #E8A8B4;
+  --color-brand-pink-dark: #B84A62;
+  --color-brand-cream: #FAF5F0;
+  --color-brand-cream-light: #FFFDFB;
+  --color-brand-gold: #DFB876;
+  --color-brand-gold-dark: #9E7E1D;
+  --color-brand-gold-light: #F7EEDB;
+  --color-brand-charcoal: #231C1A;
+  --color-brand-charcoal-light: #3D3230;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 12s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+:root {
+  --background: #FFFDFB;
+  --foreground: #2C2523;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-fredoka), cursive;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFDFB;
+}
+::-webkit-scrollbar-thumb {
+  background: #F7CAD0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FBB1BD;
+}
+
+/* Premium Glassmorphism */
+.glass-card {
+  background: rgba(255, 253, 251, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(247, 202, 208, 0.4);
+}
+
+/* Premium Gold border gradient */
+.gold-border {
+  position: relative;
+}
+.gold-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to right, #D4AF37, #F4EBD0, #C59B27);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Background gradient blobs */
+.glow-blob {
+  filter: blur(80px);
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Shimmer skeleton utility */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #F9FAF7 25%, #FFF0F0 50%, #F9FAF7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
